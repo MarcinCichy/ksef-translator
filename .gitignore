@@ -1,0 +1,61 @@
+# Python/runtime
+__pycache__/
+*.py[cod]
+.venv/
+.venv_old/
+pytest_runtime_tmp/
+
+# IDE / local metadata
+.idea/
+META-INF/
+
+# Build and release artifacts
+build/
+dist/
+release/
+output/
+tests/tmp_out.xml
+
+# Local Oracle / private configuration
+.env
+.env.*
+.env.oracle
+oracle_discovery.env
+oracle_enrichment.env
+oracle_enrichment.ini
+oracle_recipient_lookup.sql
+oracle_customer_numbers.json
+oracle_discovery_report.md
+*_discovery_report.md
+
+# Local customer mappings
+recipient_mapping.json
+
+# Local Oracle client binaries
+instantclient_21_20/
+instantclient-basic-*.zip
+
+# Local generated outputs
+wynik*.xml
+output*.xml
+tmp_*.xml
+tmp_sort_*.xml
+tests/_tmp_*.json
+tests/_tmp_*.xml
+tests/_tmp_*.env
+tests/_tmp_*.sql
+
+# Internal work notes
+STATUS_*.md
+LEARNING_PYTHON_KSEF_NOTES.md
+brief.md
+URUCHOMIENIE.md
+
+# Private customer data and real exports
+*KSEF*.xml
+*KSEF*.pdf
+*ksef*.xml
+*ksef*.pdf
+*.pdf
+315_wzor.xml
+006383_wzor.xml

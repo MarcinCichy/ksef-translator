@@ -1,0 +1,8 @@
+[project]
+name = "ksef-translator"
+version = "0.1.0"
+description = "Translator XML do formatu FA(3) KSeF"
+requires-python = ">=3.11"
+
+[tool.unittest]
+testpaths = ["tests"]

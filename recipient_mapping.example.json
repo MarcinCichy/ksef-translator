@@ -1,0 +1,26 @@
+[
+  {
+    "customer_number": "000315",
+    "buyer_nip": "6000000000",
+    "recipient_name": "Przykladowa Jednostka Publiczna",
+    "recipient_nip": "6020093019"
+  },
+  {
+    "customer_number": "006383",
+    "buyer_nip": "6488888888",
+    "source_recipient_name": "Przykladowa Jednostka Miejska",
+    "recipient_nip": "6489999999",
+    "issue_city": "Przykladowo",
+    "bank_account": "13 1111 1111 1111 1111 1111 1111"
+  },
+  {
+    "customer_number": "009999",
+    "buyer_name": "Przykladowa Spolka Sp. z o.o.",
+    "buyer_nip": "1234567890",
+    "buyer_jst_code": "2",
+    "buyer_gv_code": "2",
+    "recipient_name": "Oddzial Przykladowy",
+    "recipient_internal_id": "1234567890-00001",
+    "recipient_role_code": "2"
+  }
+]
