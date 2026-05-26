@@ -45,6 +45,7 @@ Przeplyw pracy jest nastepujacy:
 ## Zasady danych
 
 - zrodlowy XML jest glownym zrodlem danych faktury,
+- okres rozliczeniowy jest brany z `OKRES_OPLATY_STALYCH`, a gdy pole jest puste moze byc odzyskany z opisu pozycji,
 - enrichment nie powinien nadpisywac numeru faktury, dat, okresu, pozycji ani kwot,
 - enrichment moze uzupelniac dane kontrahentow, adresy, role, rachunek bankowy i miejscowosc wystawienia.
 

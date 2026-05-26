@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from decimal import Decimal
+import re
 
 
 def normalize_nip(value: str | None) -> str | None:
@@ -20,7 +21,13 @@ def normalize_decimal(value: str | None) -> Decimal:
 def normalize_date(value: str | None) -> str | None:
     if not value:
         return None
-    return datetime.strptime(value, "%d.%m.%Y").strftime("%Y-%m-%d")
+    normalized = value.strip()
+    for fmt in ("%d.%m.%Y", "%Y-%m-%d", "%Y%m%d"):
+        try:
+            return datetime.strptime(normalized, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return None
 
 
 def normalize_date_range(value: str | None) -> tuple[str | None, str | None]:
@@ -29,7 +36,32 @@ def normalize_date_range(value: str | None) -> tuple[str | None, str | None]:
     parts = [part.strip() for part in value.split(" - ", maxsplit=1)]
     if len(parts) != 2:
         return None, None
-    return parts[0], parts[1]
+    return normalize_date(parts[0]), normalize_date(parts[1])
+
+
+def extract_date_range_from_text(value: str | None) -> tuple[str | None, str | None]:
+    if not value:
+        return None, None
+
+    normalized = " ".join(value.split())
+    lower_value = normalized.casefold()
+
+    compact_period = re.search(r"za okres\s+(\d{2})-(\d{2})\.(\d{2})\.(\d{4})", lower_value)
+    if compact_period:
+        start_day, end_day, month, year = compact_period.groups()
+        return f"{year}-{month}-{start_day}", f"{year}-{month}-{end_day}"
+
+    explicit_range = re.search(
+        r"(?:okres(?:y)? rozliczeniow(?:e|y)?[: ]*)?(?:od\s+)?"
+        r"(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}|\d{8})"
+        r"\s+(?:do|-)\s+"
+        r"(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}|\d{8})",
+        lower_value,
+    )
+    if explicit_range:
+        return normalize_date(explicit_range.group(1)), normalize_date(explicit_range.group(2))
+
+    return None, None
 
 
 def normalize_vat_rate(value: str | None) -> str:

@@ -6,6 +6,7 @@ import xml.etree.ElementTree as ET
 from .models import InvoiceData, InvoiceLine, Party, PaymentData, SourceDocument, SourceInvoiceRecord, VatSummary
 from .models import DOCUMENT_KIND_JST_UNIT, DOCUMENT_KIND_STANDARD
 from .normalization import (
+    extract_date_range_from_text,
     normalize_date,
     normalize_date_range,
     normalize_decimal,
@@ -155,6 +156,11 @@ class SourceInvoiceParser:
             )
 
         period_from, period_to = normalize_date_range(invoice_node.attrib.get("OKRES_OPLATY_STALYCH"))
+        if not period_from and not period_to:
+            for line in lines:
+                period_from, period_to = extract_date_range_from_text(line.name)
+                if period_from or period_to:
+                    break
         payment = PaymentData(
             due_date=normalize_date(invoice_node.attrib.get("TERMIN_PLATNOSCI")),
             method_code=self.map_payment_method(invoice_node.attrib.get("SPOSOB_ZAPLATY")),

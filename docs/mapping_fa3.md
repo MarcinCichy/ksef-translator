@@ -59,6 +59,25 @@ W praktyce część danych `Podmiot3` może pochodzić z lokalnego enrichmentu, 
 - okres rozliczeniowy -> `Fa/OkresFa`,
 - netto / VAT / brutto -> pola `P_13_x`, `P_14_x`, `P_15`.
 
+### Okres rozliczeniowy
+
+Regula dla okresu jest dwustopniowa:
+
+- podstawowe zrodlo: `FAKTURA@OKRES_OPLATY_STALYCH`,
+- fallback: opis pozycji faktury, jesli okres nie zostal zapisany w dedykowanym polu.
+
+Obslugiwane wzorce fallbacku:
+
+- `za okres 01-31.05.2026`
+- `Okres rozliczeniowy: od 2026-04-01 do 2026-04-30`
+
+Wynik zawsze trafia do:
+
+- `Fa/OkresFa/P_6_Od`
+- `Fa/OkresFa/P_6_Do`
+
+w formacie `YYYY-MM-DD`.
+
 ### Pozycje faktury
 
 Każda pozycja źródłowa mapuje się na jeden `FaWiersz`, m.in.:
