@@ -62,8 +62,6 @@ class SourceXmlWriter:
             if recipient_address_node is None:
                 recipient_address_node = ET.SubElement(client_node, "ADRES_KORESPONDENCYJNY")
             self._apply_party_to_address_node(recipient_address_node, invoice.recipient)
-        elif recipient_address_node is not None:
-            client_node.remove(recipient_address_node)
 
         invoice_node.attrib["NR_FAKTURY"] = invoice.invoice_number or ""
         invoice_node.attrib["DATA_WYSTAWIENIA"] = self._to_source_date(invoice.issue_date)

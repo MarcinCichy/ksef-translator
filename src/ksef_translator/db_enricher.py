@@ -105,7 +105,7 @@ class OracleInvoiceEnricher:
         recipient_use_internal_id_only = self._is_enabled(mapping.pop("recipient_use_internal_id_only", None))
         recipient_omit_address = self._is_enabled(mapping.pop("recipient_omit_address", None))
         jst_recipient_override = (
-            invoice.document_kind == DOCUMENT_KIND_JST_UNIT
+            (invoice.document_kind == DOCUMENT_KIND_JST_UNIT or mapping.get("buyer_jst_code") == "1")
             and bool(mapping.get("recipient_nip"))
         )
 

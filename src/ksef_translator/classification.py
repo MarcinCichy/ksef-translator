@@ -13,7 +13,7 @@ from .models import (
 def classify_invoice(invoice: InvoiceData) -> str:
     recipient = invoice.recipient
     if recipient is not None:
-        if recipient.internal_id or invoice.buyer.jst_code == "2" or recipient.role_code == "2":
+        if recipient.internal_id or recipient.role_code == "2":
             return DOCUMENT_KIND_BRANCH_INTERNAL
         if invoice.buyer.jst_code == "1" or recipient.role_code == "8" or invoice.document_kind == DOCUMENT_KIND_JST_UNIT:
             return DOCUMENT_KIND_JST_UNIT
@@ -26,7 +26,7 @@ def normalize_invoice_classification(invoice: InvoiceData) -> InvoiceData:
     recipient = invoice.recipient
 
     if document_kind == DOCUMENT_KIND_STANDARD:
-        buyer = replace(buyer, jst_code=None, gv_code=None)
+        buyer = replace(buyer, jst_code=buyer.jst_code or "2", gv_code=buyer.gv_code or "2")
     elif document_kind == DOCUMENT_KIND_JST_UNIT:
         buyer = replace(buyer, jst_code="1", gv_code=buyer.gv_code or "2")
         if recipient is not None:

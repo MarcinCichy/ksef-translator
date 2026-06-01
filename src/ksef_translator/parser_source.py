@@ -4,7 +4,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from .models import InvoiceData, InvoiceLine, Party, PaymentData, SourceDocument, SourceInvoiceRecord, VatSummary
-from .models import DOCUMENT_KIND_JST_UNIT, DOCUMENT_KIND_STANDARD
+from .models import DOCUMENT_KIND_STANDARD
 from .normalization import (
     extract_date_range_from_text,
     normalize_date,
@@ -115,20 +115,10 @@ class SourceInvoiceParser:
             customer_number=client_node.attrib.get("NUMER_KLIENTA"),
         )
 
+        # ADRES_KORESPONDENCYJNY is a mailing/correspondence address in SORT,
+        # not a reliable signal that FA(3) needs Podmiot3. Podmiot3 is supplied
+        # by enrichment when the recipient is known.
         recipient = None
-        if recipient_node is not None:
-            recipient = Party(
-                nip=normalize_nip(recipient_node.attrib.get("NIP")),
-                name=recipient_node.attrib.get("NAZWA_KLIENTA"),
-                street_prefix=recipient_node.attrib.get("UL"),
-                street_name=recipient_node.attrib.get("NAZWA_ULICY"),
-                building_number=self._combine_building_and_local(
-                    recipient_node.attrib.get("NUMER_DOMU"),
-                    recipient_node.attrib.get("NUMER_LOKALU"),
-                ),
-                postal_code=recipient_node.attrib.get("KOD_POCZTOWY"),
-                city=recipient_node.attrib.get("MIEJSCOWOSC"),
-            )
 
         lines = []
         for line_node in invoice_node.findall("./POZYCJA_FAKTURY"):
@@ -184,7 +174,7 @@ class SourceInvoiceParser:
             payment=payment,
             lines=lines,
             vat_summaries=vat_summaries,
-            document_kind=DOCUMENT_KIND_JST_UNIT if recipient is not None else DOCUMENT_KIND_STANDARD,
+            document_kind=DOCUMENT_KIND_STANDARD,
         )
 
     @staticmethod

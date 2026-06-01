@@ -58,6 +58,7 @@ class Fa3Generator:
             self._add_text(wiersz, "P_12", line.vat_rate)
 
         self._append_payment(fa, invoice)
+        self._append_footer(root, invoice)
         return ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8")
 
     def _append_header(self, root: ET.Element, system_info: str) -> None:
@@ -137,6 +138,15 @@ class Fa3Generator:
         if invoice.payment.bank_account:
             account = ET.SubElement(payment, self._q("RachunekBankowy"))
             self._add_text(account, "NrRB", invoice.payment.bank_account)
+
+    def _append_footer(self, root: ET.Element, invoice: InvoiceData) -> None:
+        note = " ".join((invoice.correspondence_note or "").split())
+        if not note:
+            return
+
+        stopka = ET.SubElement(root, self._q("Stopka"))
+        informacje = ET.SubElement(stopka, self._q("Informacje"))
+        self._add_text(informacje, "StopkaFaktury", note)
 
     def _append_vat_totals(self, fa: ET.Element, invoice: InvoiceData) -> None:
         summaries = self._normalized_vat_summaries(invoice)
