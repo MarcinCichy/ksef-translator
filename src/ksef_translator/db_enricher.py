@@ -277,10 +277,11 @@ class OracleInvoiceEnricher:
             return cleaned_mapping
 
     def _build_bind_params(self, invoice: InvoiceData) -> dict[str, str | None]:
+        recipient_name = invoice.recipient.name if invoice.recipient is not None else invoice.source_recipient_name
         available = {
             "customer_number": invoice.buyer.customer_number,
             "buyer_nip": invoice.buyer.nip,
-            "recipient_name": invoice.recipient.name if invoice.recipient is not None else None,
+            "recipient_name": recipient_name,
             "invoice_number": invoice.invoice_number,
         }
         bind_names = set(re.findall(r":([A-Za-z_][A-Za-z0-9_]*)", self.config.sql))

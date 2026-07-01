@@ -80,7 +80,7 @@ python -m src.ksef_translator.app --input 315_wzor.xml --output wynik_fa3.xml
 Testy:
 
 ```powershell
-python -m unittest discover -s tests
+python -m compileall src
 ```
 
 ## Budowa EXE

@@ -58,6 +58,7 @@ class InvoiceData:
     invoice_number: str
     correspondence_note: str | None = None
     phone_numbers: str | None = None
+    source_recipient_name: str | None = None
     period_from: str | None = None
     period_to: str | None = None
     currency_code: str = "PLN"

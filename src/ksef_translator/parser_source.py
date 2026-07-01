@@ -46,6 +46,9 @@ class SourceInvoiceParser:
         for customer_index, client_node in enumerate(client_nodes):
             client_address_node = client_node.find("./ADRES")
             recipient_node = client_node.find("./ADRES_KORESPONDENCYJNY")
+            source_recipient_name = self._clean_text(
+                recipient_node.attrib.get("NAZWA_KLIENTA") if recipient_node is not None else None
+            )
             invoice_nodes = client_node.findall("./FAKTURA")
 
             if client_address_node is None or not invoice_nodes:
@@ -72,7 +75,7 @@ class SourceInvoiceParser:
                         customer_number=customer_number,
                         invoice_number=invoice_number,
                         buyer_name=invoice.buyer.name or "",
-                        recipient_name=invoice.recipient.name if invoice.recipient else "",
+                        recipient_name=invoice.recipient.name if invoice.recipient else source_recipient_name or "",
                         invoice=invoice,
                     )
                 )
@@ -119,6 +122,9 @@ class SourceInvoiceParser:
         # not a reliable signal that FA(3) needs Podmiot3. Podmiot3 is supplied
         # by enrichment when the recipient is known.
         recipient = None
+        source_recipient_name = self._clean_text(
+            recipient_node.attrib.get("NAZWA_KLIENTA") if recipient_node is not None else None
+        )
 
         lines = []
         for line_node in invoice_node.findall("./POZYCJA_FAKTURY"):
@@ -163,6 +169,7 @@ class SourceInvoiceParser:
             invoice_number=invoice_node.attrib.get("NR_FAKTURY") or "",
             correspondence_note=invoice_node.attrib.get("KORESPONDENCJA"),
             phone_numbers=invoice_node.attrib.get("NUMERY_TEL"),
+            source_recipient_name=source_recipient_name,
             period_from=period_from,
             period_to=period_to,
             net_total=normalize_decimal(invoice_node.attrib.get("NETTO")),
@@ -200,3 +207,8 @@ class SourceInvoiceParser:
         if building_number and local_number:
             return f"{building_number}/{local_number}"
         return building_number or local_number
+
+    @staticmethod
+    def _clean_text(value: str | None) -> str | None:
+        text = (value or "").strip()
+        return text or None
