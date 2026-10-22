@@ -1,6 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import os
+from pathlib import Path
+import sys
+
 from PyInstaller.utils.hooks import collect_all, collect_submodules
+
+
+# Ignore stale machine-level Tcl/Tk paths and use the libraries bundled with
+# the Python installation that runs PyInstaller.
+tcl_root = Path(sys.base_prefix) / "tcl"
+for env_name, pattern in (("TCL_LIBRARY", "tcl8.*"), ("TK_LIBRARY", "tk8.*")):
+    candidates = sorted(path for path in tcl_root.glob(pattern) if path.is_dir())
+    if candidates:
+        os.environ[env_name] = str(candidates[-1])
 
 
 hiddenimports = collect_submodules("src.ksef_translator")

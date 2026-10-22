@@ -14,7 +14,9 @@ def normalize_nip(value: str | None) -> str | None:
 def normalize_decimal(value: str | None) -> Decimal:
     if not value:
         return Decimal("0")
-    normalized = value.replace(" ", "").replace(",", ".")
+    # SORT may use regular, non-breaking or narrow non-breaking spaces
+    # as thousands separators in monetary values.
+    normalized = "".join(value.split()).replace(",", ".")
     return Decimal(normalized)
 
 
